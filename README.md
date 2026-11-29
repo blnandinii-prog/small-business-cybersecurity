@@ -62,7 +62,7 @@ CyberShield is a web-based cybersecurity awareness and assessment project design
 
 6. Open your browser and visit:
 
-   http://localhost:3000
+   https://small-business-cybersecurity.vercel.app?_vercel_share=A0Buv6VpSjkgQUPRASVP98PbXmGatB3j
 
 ## 📁 Project Structure
 
