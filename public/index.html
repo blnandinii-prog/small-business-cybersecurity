@@ -1,1049 +1,546 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080f1d">
-  <title>CyberShield | Small Business Cybersecurity</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f1d">
+<title>CyberShield | Small Business Cybersecurity</title>
+<link rel="stylesheet" href="style.css">
 
-  <style>
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      margin: 0;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(8,15,29,.96);
-      border-bottom: 1px solid rgba(148,163,184,.18);
-      backdrop-filter: blur(12px);
-    }
-
-    .nav-wrap {
-      max-width: 1160px;
-      margin: auto;
-      min-height: 78px;
-      padding: 0 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-    }
-
-    .brand {
-      color: #eaf3ff;
-      text-decoration: none;
-      font-size: 22px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .brand span {
-      color: #32d5e7;
-    }
-
-    .main-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 26px;
-      flex-wrap: wrap;
-    }
-
-    .main-nav a,
-    .nav-cta {
-      color: #aebdd2;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    .main-nav a:hover,
-    .main-nav a.active {
-      color: #32d5e7;
-    }
-
-    .nav-cta,
-    .primary-btn {
-      display: inline-block;
-      padding: 13px 20px;
-      border-radius: 9px;
-      color: white;
-      text-decoration: none;
-      font-weight: 700;
-      background: linear-gradient(110deg,#347cf5,#28c5d5);
-      border: 0;
-      cursor: pointer;
-    }
-
-    .container {
-      width: min(1100px, calc(100% - 40px));
-      margin: auto;
-    }
-
-    .section {
-      padding: 76px 0;
-    }
-
-    .eyebrow {
-      color: #31d5e7;
-      letter-spacing: 2px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .section h2 {
-      color: #f1f6ff;
-      font-size: clamp(28px,4vw,40px);
-      margin: 12px 0;
-    }
-
-    .muted {
-      color: #9eb1ca;
-      line-height: 1.7;
-    }
-
-    .hero {
-      padding: 105px 0 90px;
-      background: radial-gradient(
-        ellipse at 80% 20%,
-        rgba(31,113,190,.2),
-        transparent 45%
-      );
-    }
-
-    .hero h1 {
-      color: #f4f8ff;
-      font-size: clamp(42px,7vw,70px);
-      line-height: 1.06;
-      max-width: 760px;
-      margin: 18px 0;
-      letter-spacing: -2px;
-    }
-
-    .hero h1 span {
-      color: #36d2e2;
-    }
-
-    .hero p {
-      max-width: 650px;
-      font-size: 17px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 28px;
-    }
-
-    .secondary-btn {
-      display: inline-block;
-      padding: 12px 18px;
-      border: 1px solid #3b5878;
-      border-radius: 9px;
-      color: #dceaff;
-      text-decoration: none;
-    }
-
-    .feature-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      margin-top: 35px;
-      color: #b8c8dc;
-      font-size: 13px;
-    }
-
-    .panel {
-      background: #101c2e;
-      border: 1px solid rgba(148,163,184,.17);
-      border-radius: 16px;
-      padding: 28px;
-    }
-
-    .tool-grid,
-    .learn-grid,
-    .history-stats {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 18px;
-      margin-top: 28px;
-    }
-
-    .tool-card,
-    .learn-card,
-    .stat-card {
-      background: #111f34;
-      border: 1px solid rgba(148,163,184,.15);
-      border-radius: 13px;
-      padding: 23px;
-    }
-
-    .tool-card h3,
-    .learn-card h3 {
-      color: #f1f6ff;
-      margin: 10px 0;
-    }
-
-    .tool-card p,
-    .learn-card p {
-      color: #9eb1ca;
-      line-height: 1.6;
-    }
-
-    .overview-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.8fr;
-      gap: 28px;
-      margin-top: 28px;
-    }
-
-    .score-panel {
-      text-align: center;
-      background: #15243b;
-      border-radius: 14px;
-      padding: 30px 18px;
-    }
-
-    .score-number {
-      color: white;
-      font-size: 42px;
-      font-weight: 800;
-    }
-
-    .score-number small {
-      font-size: 13px;
-      color: #9eb1ca;
-      font-weight: 500;
-    }
-
-    .action-list {
-      padding-left: 20px;
-      color: #e8f0fc;
-      line-height: 1.7;
-    }
-
-    .action-list li {
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(148,163,184,.15);
-    }
-
-    .stat-card strong {
-      display: block;
-      color: #f5f8ff;
-      font-size: 28px;
-      margin-top: 8px;
-    }
-
-    .stat-card span {
-      color: #9eb1ca;
-      font-size: 13px;
-    }
-
-    .history-chart {
-      min-height: 155px;
-      display: flex;
-      align-items: end;
-      gap: 14px;
-      padding: 20px 8px 4px;
-      border-bottom: 1px solid #34445d;
-    }
-
-    .history-bar-wrap {
-      flex: 1;
-      min-width: 20px;
-      text-align: center;
-      color: #aebdd2;
-      font-size: 11px;
-    }
-
-    .history-bar {
-      width: min(44px,80%);
-      min-height: 4px;
-      margin: 0 auto 8px;
-      border-radius: 6px 6px 0 0;
-      background: linear-gradient(#35d6e6,#347cf5);
-    }
-
-    .history-entry {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-      padding: 17px 0;
-      border-bottom: 1px solid rgba(148,163,184,.15);
-      color: #e8f0fc;
-    }
-
-    .history-entry small {
-      display: block;
-      color: #9eb1ca;
-      margin-top: 5px;
-    }
-
-    .status-pill {
-      border: 1px solid #36536e;
-      border-radius: 30px;
-      padding: 6px 11px;
-      color: #9fe7ee;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .form-card {
-      max-width: 760px;
-      margin-top: 28px;
-    }
-
-    .field-label {
-      display: block;
-      color: #dceaff;
-      margin: 18px 0 8px;
-      font-weight: 700;
-    }
-
-    input[type="url"],
-    input[type="text"] {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 14px;
-      border-radius: 8px;
-      border: 1px solid #40536e;
-      background: #0b1525;
-      color: white;
-    }
-
-    .check-row {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      color: #dce7f6;
-      padding: 12px 0;
-    }
-
-    .check-row input {
-      margin-top: 4px;
-      accent-color: #31cddd;
-    }
-
-    .result-box {
-      margin-top: 18px;
-      color: #c6d7eb;
-    }
-
-    .footer {
-      border-top: 1px solid rgba(148,163,184,.18);
-      padding: 35px 20px;
-      color: #9eb1ca;
-      text-align: center;
-    }
-
-    @media(max-width:800px) {
-      .nav-wrap {
-        padding: 14px 18px;
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .main-nav {
-        justify-content: flex-start;
-        gap: 14px;
-      }
-
-      .overview-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .tool-grid,
-      .learn-grid,
-      .history-stats {
-        grid-template-columns: 1fr;
-      }
-
-      .section {
-        padding: 55px 0;
-      }
-    }
-  </style>
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(8,15,29,.97);border-bottom:1px solid #26364d;backdrop-filter:blur(12px)}
+.nav-wrap{max-width:1160px;margin:auto;min-height:75px;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{color:#eaf3ff;text-decoration:none;font-size:23px;font-weight:800}
+.brand span{color:#32d5e7}
+.main-nav{display:flex;gap:18px;flex-wrap:wrap}
+.main-nav a,.nav-cta{color:#aebdd2;text-decoration:none;font-size:13px}
+.main-nav a:hover{color:#32d5e7}
+.nav-cta,.primary-btn{display:inline-block;padding:13px 20px;border-radius:9px;color:white;background:linear-gradient(110deg,#347cf5,#28c5d5);border:0;text-decoration:none;font-weight:700;cursor:pointer}
+.container{width:min(1100px,calc(100% - 40px));margin:auto}
+.section{padding:75px 0}
+.eyebrow{color:#31d5e7;letter-spacing:2px;font-size:11px;font-weight:800;text-transform:uppercase}
+.section h2{color:#f1f6ff;font-size:clamp(28px,4vw,40px);margin:12px 0}
+.muted{color:#9eb1ca;line-height:1.7}
+.hero{padding:100px 0;background:radial-gradient(ellipse at 80% 20%,rgba(31,113,190,.2),transparent 45%)}
+.hero h1{color:#f4f8ff;font-size:clamp(42px,7vw,70px);line-height:1.08;max-width:760px;margin:18px 0;letter-spacing:-2px}
+.hero h1 span{color:#36d2e2}
+.hero p{max-width:650px;font-size:17px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.secondary-btn{display:inline-block;padding:12px 18px;border:1px solid #3b5878;border-radius:9px;color:#dceaff;text-decoration:none}
+.feature-row{display:flex;flex-wrap:wrap;gap:22px;margin-top:35px;color:#b8c8dc;font-size:13px}
+.panel,.tool-card,.learn-card,.stat-card,.step-card,.safety-card{background:#111f34;border:1px solid rgba(148,163,184,.17);border-radius:14px;padding:24px}
+.tool-grid,.learn-grid,.history-stats,.steps-grid,.safety-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.tool-card h3,.learn-card h3,.step-card h3,.safety-card h3{color:#f1f6ff}
+.tool-card p,.learn-card p,.step-card p,.safety-card p{color:#9eb1ca;line-height:1.7}
+.overview-grid{display:grid;grid-template-columns:1fr 1.8fr;gap:28px;margin-top:28px}
+.score-panel{text-align:center;background:#15243b;border-radius:14px;padding:30px 18px}
+.score-number{color:white;font-size:42px;font-weight:800}
+.score-number small{font-size:13px;color:#9eb1ca}
+.action-list{padding-left:20px;color:#e8f0fc;line-height:1.7}
+.action-list li{padding:8px 0;border-bottom:1px solid #26364d}
+.stat-card strong{display:block;color:#f5f8ff;font-size:28px;margin-top:8px}
+.stat-card span{color:#9eb1ca;font-size:13px}
+.history-chart{min-height:155px;display:flex;align-items:end;gap:14px;padding:20px 8px 4px;border-bottom:1px solid #34445d}
+.history-bar-wrap{flex:1;min-width:20px;text-align:center;color:#aebdd2;font-size:11px}
+.history-bar{width:min(44px,80%);min-height:4px;margin:0 auto 8px;border-radius:6px 6px 0 0;background:linear-gradient(#35d6e6,#347cf5)}
+.history-entry{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 0;border-bottom:1px solid #26364d;color:#e8f0fc}
+.history-entry small{display:block;color:#9eb1ca;margin-top:5px}
+.status-pill{border:1px solid #36536e;border-radius:30px;padding:6px 11px;color:#9fe7ee;font-size:12px}
+.form-card{max-width:760px;margin-top:28px}
+.field-label{display:block;color:#dceaff;margin:18px 0 8px;font-weight:700}
+input[type=url],input[type=text]{width:100%;box-sizing:border-box;padding:14px;border-radius:8px;border:1px solid #40536e;background:#0b1525;color:white}
+.check-row{display:flex;gap:12px;align-items:flex-start;color:#dce7f6;padding:12px 0}
+.check-row input{margin-top:4px;accent-color:#31cddd}
+.result-box{margin-top:18px;color:#c6d7eb;line-height:1.7}
+.step-number{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:rgba(49,213,231,.13);color:#36d2e2;font-size:20px;font-weight:800}
+.step-visual{background:#0b1729;border:1px solid #31445f;border-radius:12px;padding:18px;margin-top:16px;color:#dceaff}
+.fake-input{background:#16283e;padding:12px;border:1px solid #45617d;border-radius:7px;color:#9eb1ca;font-size:12px}
+.fake-button{display:inline-block;background:#277dc8;color:white;padding:9px 13px;border-radius:7px;margin-top:10px;font-size:12px}
+.faq-list{max-width:850px;margin:28px auto 0}
+.faq-item{border-bottom:1px solid #314057}
+.faq-item summary{cursor:pointer;list-style:none;color:#edf5ff;font-weight:700;padding:21px 40px 21px 4px;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"+";position:absolute;right:8px;top:12px;color:#36d2e2;font-size:28px}
+.faq-item[open] summary:after{content:"−"}
+.faq-answer{color:#9eb1ca;line-height:1.8;padding:0 35px 20px 4px}
+.notice{border-left:3px solid #31d5e7;padding:14px 18px;background:rgba(49,213,231,.07);color:#b9cbe0;border-radius:0 9px 9px 0;line-height:1.7;margin-top:24px}
+.footer{border-top:1px solid #26364d;padding:35px 20px;color:#9eb1ca;text-align:center}
+@media(max-width:800px){
+.nav-wrap{align-items:flex-start;flex-direction:column}
+.main-nav{gap:12px}
+.overview-grid,.tool-grid,.learn-grid,.history-stats,.steps-grid,.safety-grid{grid-template-columns:1fr}
+.section{padding:55px 0}
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <header class="site-header">
-    <div class="nav-wrap">
-
-      <a class="brand" href="#home">
-        ✦ Cyber<span>Shield</span>
-      </a>
-
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#history">History</a>
-        <a href="#scanner">URL Scanner</a>
-        <a href="#checkup">Security Checkup</a>
-        <a href="#learn">Learn</a>
-      </nav>
-
-      <a class="nav-cta" href="#scanner">
-        Get Protected ↗
-      </a>
-
-    </div>
-  </header>
-
-  <main>
-
-    <!-- HOME -->
-    <section class="hero" id="home">
-      <div class="container">
-
-        <div class="eyebrow">
-          Cybersecurity, made simpler
-        </div>
-
-        <h1>
-          Your business.<br>
-          Your data.<br>
-          <span>Your security.</span>
-        </h1>
-
-        <p class="muted">
-          Powerful, accessible cybersecurity tools designed
-          to help small businesses stay one step ahead of
-          digital threats.
-        </p>
-
-        <div class="hero-actions">
-          <a class="primary-btn" href="#scanner">
-            Scan a Website ↗
-          </a>
-
-          <a class="secondary-btn" href="#checkup">
-            Explore Security Tools
-          </a>
-        </div>
-
-        <div class="feature-row">
-          <span>✓ Easy to use</span>
-          <span>✓ Built for small businesses</span>
-          <span>✓ Security awareness</span>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- DASHBOARD -->
-    <section class="section" id="dashboard">
-      <div class="container">
-
-        <div class="eyebrow">Your security hub</div>
-
-        <h2>Security at a glance.</h2>
-
-        <p class="muted">
-          Everything you need to take the first step towards
-          a safer business.
-        </p>
-
-        <div class="tool-grid">
-
-          <article class="tool-card">
-            <div class="eyebrow">◎ Security tools</div>
-            <h3>03</h3>
-            <p>Explore available tools</p>
-          </article>
-
-          <article class="tool-card">
-            <div class="eyebrow">⌕ URL scanner</div>
-            <h3>Active</h3>
-            <p>Ready to analyse links</p>
-          </article>
-
-          <article class="tool-card">
-            <div class="eyebrow">◇ Security checkup</div>
-            <h3>Ready</h3>
-            <p>Assess your business</p>
-          </article>
-
-        </div>
-
-        <div class="panel" style="margin-top:28px">
-
-          <div class="eyebrow">Security health</div>
-
-          <h2 style="font-size:28px">
-            Your security overview
-          </h2>
-
-          <p class="muted">
-            Understand your business security progress.
-          </p>
-
-          <div class="overview-grid">
-
-            <div class="score-panel">
-
-              <div id="dashboardScore" class="score-number">
-                --<small> / 100</small>
-              </div>
-
-              <h3 style="color:#f1f6ff">
-                Security score
-              </h3>
-
-              <p id="dashboardStatus" class="muted">
-                Complete your security checkup to receive a score.
-              </p>
-
-            </div>
-
-            <div>
-
-              <h3 style="color:#f1f6ff">
-                Recommended security actions
-              </h3>
-
-              <ol class="action-list" id="dashboardRecommendations">
-
-                <li>
-                  <strong>Enable two-factor authentication</strong><br>
-                  <span class="muted">
-                    Add an extra layer of protection to business accounts.
-                  </span>
-                </li>
-
-                <li>
-                  <strong>Back up important business data</strong><br>
-                  <span class="muted">
-                    Keep secure copies of important files and records.
-                  </span>
-                </li>
-
-                <li>
-                  <strong>Improve employee awareness</strong><br>
-                  <span class="muted">
-                    Teach employees to recognise suspicious emails and links.
-                  </span>
-                </li>
-
-              </ol>
-
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ASSESSMENT HISTORY -->
-    <section class="section" id="history">
-      <div class="container">
-
-        <div class="eyebrow">Your security journey</div>
-
-        <h2>Assessment history.</h2>
-
-        <p class="muted">
-          Review previous checkups and track your business
-          security progress over time.
-        </p>
-
-        <div class="history-stats">
-
-          <div class="stat-card">
-            <span>Total assessments</span>
-            <strong id="historyTotal">—</strong>
-          </div>
-
-          <div class="stat-card">
-            <span>Latest score</span>
-            <strong id="historyLatest">—</strong>
-          </div>
-
-          <div class="stat-card">
-            <span>Previous score</span>
-            <strong id="historyPrevious">—</strong>
-          </div>
-
-        </div>
-
-        <div class="panel" style="margin-top:22px">
-
-          <h3 style="color:#f1f6ff">
-            Score trend
-          </h3>
-
-          <div id="historyChart" class="history-chart">
-            <p class="muted">Loading assessment history…</p>
-          </div>
-
-        </div>
-
-        <div class="panel" style="margin-top:22px">
-
-          <h3 style="color:#f1f6ff">
-            Past assessments
-          </h3>
-
-          <p class="muted">
-            Your most recent assessments appear first.
-          </p>
-
-          <div id="historyList" aria-live="polite">
-            <p class="muted">Loading assessment history…</p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- URL SCANNER -->
-    <section class="section" id="scanner">
-      <div class="container">
-
-        <div class="eyebrow">
-          01 / Website protection
-        </div>
-
-        <h2>Not every link is what it seems.</h2>
-
-        <p class="muted">
-          Suspicious links can expose your business to phishing
-          and malware. Check a URL before clicking or sharing it.
-        </p>
-
-        <div class="panel form-card">
-
-          <div class="eyebrow">
-            URL security scanner
-          </div>
-
-          <h3 style="color:#f1f6ff">
-            Analyse a website
-          </h3>
-
-          <p class="muted">
-            Enter the complete website address below.
-          </p>
-
-          <form id="scanForm">
-
-            <label class="field-label" for="urlInput">
-              Website URL
-            </label>
-
-            <input
-              id="urlInput"
-              name="url"
-              type="url"
-              placeholder="https://example.com"
-              required
-            >
-
-            <button
-              class="primary-btn"
-              type="submit"
-              style="margin-top:16px"
-            >
-              Analyse Website →
-            </button>
-
-          </form>
-
-          <div id="scanResult" class="result-box" aria-live="polite">
-            ◈ Your scan results will appear here.
-          </div>
-
-          <p class="muted" style="font-size:12px">
-            Results are based on available threat intelligence.
-            A clean result does not guarantee a website is safe.
-          </p>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SECURITY CHECKUP -->
-    <section class="section" id="checkup">
-      <div class="container">
-
-        <div class="eyebrow">
-          02 / Business security
-        </div>
-
-        <h2>How secure is your business?</h2>
-
-        <p class="muted">
-          Small habits can make a big difference.
-          Start with a security checkup.
-        </p>
-
-        <div class="tool-grid">
-
-          <article class="tool-card">
-            <div class="eyebrow">01 / Password security</div>
-            <h3>Protect business accounts.</h3>
-            <p>
-              Learn how to create strong passwords and protect
-              business accounts.
-            </p>
-          </article>
-
-          <article class="tool-card">
-            <div class="eyebrow">02 / Data protection</div>
-            <h3>Protect important data.</h3>
-            <p>
-              Understand backups, access controls and safe
-              data practices.
-            </p>
-          </article>
-
-          <article class="tool-card">
-            <div class="eyebrow">03 / Employee awareness</div>
-            <h3>Recognise cyber threats.</h3>
-            <p>
-              Identify common cyber threats and build safer
-              workplace habits.
-            </p>
-          </article>
-
-        </div>
-
-        <div class="panel form-card" style="margin-top:28px">
-
-          <h3 style="color:#f1f6ff">
-            Your business security checkup
-          </h3>
-
-          <p class="muted">
-            Select the statements that are currently true
-            for your business.
-          </p>
-
-          <button
-            id="startCheckup"
-            class="primary-btn"
-            type="button"
-          >
-            Start security checkup
-          </button>
-
-          <div id="checkupArea" hidden>
-
-            <label class="check-row">
-              <input class="security-answer" type="checkbox" value="1">
-              We use strong, unique passwords for business accounts.
-            </label>
-
-            <label class="check-row">
-              <input class="security-answer" type="checkbox" value="1">
-              We enable two-factor authentication where available.
-            </label>
-
-            <label class="check-row">
-              <input class="security-answer" type="checkbox" value="1">
-              We regularly back up important business data.
-            </label>
-
-            <label class="check-row">
-              <input class="security-answer" type="checkbox" value="1">
-              Our software and devices are kept up to date.
-            </label>
-
-            <label class="check-row">
-              <input class="security-answer" type="checkbox" value="1">
-              Employees are trained to identify phishing attempts.
-            </label>
-
-            <label class="check-row">
-              <input class="security-answer" type="checkbox" value="1">
-              Access to sensitive information is restricted.
-            </label>
-
-            <button
-              id="calculateScore"
-              class="primary-btn"
-              type="button"
-              style="margin-top:16px"
-            >
-              Calculate my score
-            </button>
-
-          </div>
-
-          <div id="scoreResult" class="result-box" aria-live="polite"></div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- LEARNING CENTRE -->
-    <section class="section" id="learn">
-      <div class="container">
-
-        <div class="eyebrow">
-          03 / Knowledge is protection
-        </div>
-
-        <h2>Learn to stay protected.</h2>
-
-        <p class="muted">
-          Cybersecurity doesn't have to be complicated.
-          Start with the essentials.
-        </p>
-
-        <div class="learn-grid">
-
-          <article class="learn-card">
-            <div class="eyebrow">✉ Phishing awareness</div>
-            <h3>Can you spot a fake email?</h3>
-            <p>
-              Learn to identify suspicious messages, links and requests.
-            </p>
-          </article>
-
-          <article class="learn-card">
-            <div class="eyebrow">⌑ Password safety</div>
-            <h3>Your first line of defence.</h3>
-            <p>
-              Understand password managers, strong passwords and 2FA.
-            </p>
-          </article>
-
-          <article class="learn-card">
-            <div class="eyebrow">◈ Data protection</div>
-            <h3>Protect what matters.</h3>
-            <p>
-              Discover simple ways to protect valuable business information.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CALL TO ACTION -->
-    <section class="section">
-      <div class="container panel">
-
-        <div class="eyebrow">
-          04 / Your security journey
-        </div>
-
-        <h2>Make informed decisions.</h2>
-
-        <p class="muted">
-          Your next step towards better cybersecurity starts
-          with understanding the risks and taking action.
-        </p>
-
-        <a class="primary-btn" href="#scanner">
-          Run your first scan →
-        </a>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-
-    <a class="brand" href="#home">
-      ✦ Cyber<span>Shield</span>
-    </a>
-
-    <p>
-      Making cybersecurity more accessible for small businesses.
-    </p>
-
-    <small>
-      © 2026 CyberShield. Educational project.
-    </small>
-
-  </footer>
-
-  <!-- ASSESSMENT HISTORY SCRIPT -->
-  <script>
-    (function () {
-
-      const byId = (id) => document.getElementById(id);
-
-      const safeDate = (value) => {
-        const date = new Date(value);
-
-        return Number.isNaN(date.getTime())
-          ? "Date unavailable"
-          : date.toLocaleString();
-      };
-
-      async function loadAssessmentHistory() {
-
-        const list = byId("historyList");
-        const chart = byId("historyChart");
-
-        if (!list || !chart) return;
-
-        try {
-
-          const response = await fetch(
-            "/api/assessment-history",
-            {
-              headers: {
-                "Accept": "application/json"
-              }
-            }
-          );
-
-          if (!response.ok) {
-            throw new Error(
-              "History request failed (" + response.status + ")"
-            );
-          }
-
-          const data = await response.json();
-
-          if (
-            !data ||
-            data.success !== true ||
-            !Array.isArray(data.assessments)
-          ) {
-            throw new Error("Unexpected history response");
-          }
-
-          const items = data.assessments;
-
-          byId("historyTotal").textContent =
-            String(data.total ?? items.length);
-
-          byId("historyLatest").textContent =
-            items.length ? String(items[0].score) + "/100" : "—";
-
-          byId("historyPrevious").textContent =
-            items.length > 1
-              ? String(items[1].score) + "/100"
-              : "—";
-
-          list.replaceChildren();
-          chart.replaceChildren();
-
-          if (!items.length) {
-
-            list.textContent =
-              "No assessments yet. Complete a Security Checkup to begin your history.";
-
-            chart.textContent =
-              "Score trend is currently unavailable.";
-
-            return;
-          }
-
-          items.forEach((item) => {
-
-            const row = document.createElement("div");
-            row.className = "history-entry";
-
-            const details = document.createElement("div");
-
-            const heading = document.createElement("strong");
-
-            heading.textContent =
-              "Security assessment — " +
-              Number(item.score) +
-              "/100";
-
-            const date = document.createElement("small");
-
-            date.textContent = safeDate(item.completedAt);
-
-            details.append(heading, date);
-
-            const status = document.createElement("span");
-            status.className = "status-pill";
-
-            status.textContent =
-              item.status ||
-              (
-                item.score >= 80
-                  ? "Good"
-                  : item.score >= 50
-                    ? "Moderate"
-                    : "At Risk"
-              );
-
-            row.append(details, status);
-            list.append(row);
-
-          });
-
-          items.slice(0, 10).reverse().forEach((item) => {
-
-            const wrap = document.createElement("div");
-            wrap.className = "history-bar-wrap";
-
-            const bar = document.createElement("div");
-            bar.className = "history-bar";
-
-            bar.style.height =
-              Math.max(
-                4,
-                Math.min(100, Number(item.score) || 0)
-              ) + "px";
-
-            bar.title = "Score: " + item.score;
-
-            const label = document.createElement("span");
-            label.textContent = String(item.score);
-
-            wrap.append(bar, label);
-            chart.append(wrap);
-
-          });
-
-        } catch (error) {
-
-          list.textContent =
-            "Unable to load assessment history. Make sure the CyberShield server is running and refresh this page.";
-
-          chart.textContent =
-            "Score trend is currently unavailable.";
-
-          console.error("Assessment history:", error);
-
-        }
-      }
-
-      window.addEventListener(
-        "DOMContentLoaded",
-        loadAssessmentHistory
-      );
-
-      document.addEventListener(
-        "visibilitychange",
-        () => {
-          if (!document.hidden) {
-            loadAssessmentHistory();
-          }
-        }
-      );
-
-    })();
-  </script>
-
-  <!-- YOUR EXISTING JAVASCRIPT -->
-  <script src="script.js"></script>
+<header class="site-header">
+<div class="nav-wrap">
+<a class="brand" href="#home">✦ Cyber<span>Shield</span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="#home">Home</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#history">History</a>
+<a href="#scanner">URL Scanner</a>
+<a href="#checkup">Security Checkup</a>
+<a href="#how-it-works">How It Works</a>
+<a href="#learn">Learn</a>
+<a href="#faqs">FAQs</a>
+</nav>
+<a class="nav-cta" href="#scanner">Get Protected ↗</a>
+</div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="container">
+<div class="eyebrow">Cybersecurity, made simpler</div>
+<h1>Your business.<br>Your data.<br><span>Your security.</span></h1>
+<p class="muted">Accessible cybersecurity tools designed to help small businesses understand digital threats, check suspicious links and improve their security practices.</p>
+<div class="hero-actions">
+<a class="primary-btn" href="#scanner">Scan a Website ↗</a>
+<a class="secondary-btn" href="#checkup">Explore Security Tools</a>
+</div>
+<div class="feature-row">
+<span>✓ Easy to use</span>
+<span>✓ Small-business focused</span>
+<span>✓ Security awareness</span>
+</div>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="section" id="dashboard">
+<div class="container">
+<div class="eyebrow">Your security hub</div>
+<h2>Security at a glance.</h2>
+<p class="muted">Everything you need to take the first step towards a safer business.</p>
+
+<div class="tool-grid">
+<article class="tool-card">
+<div class="eyebrow">◎ Security tools</div>
+<h3>03</h3>
+<p>Explore available security tools.</p>
+</article>
+<article class="tool-card">
+<div class="eyebrow">⌕ URL scanner</div>
+<h3>Active</h3>
+<p>Ready to analyse website addresses.</p>
+</article>
+<article class="tool-card">
+<div class="eyebrow">◇ Security checkup</div>
+<h3>Ready</h3>
+<p>Assess your business practices.</p>
+</article>
+</div>
+
+<div class="panel" style="margin-top:28px">
+<div class="eyebrow">Security health</div>
+<h2 style="font-size:28px">Your security overview</h2>
+<div class="overview-grid">
+<div class="score-panel">
+<div id="dashboardScore" class="score-number">--<small> / 100</small></div>
+<h3 style="color:#f1f6ff">Security score</h3>
+<p id="dashboardStatus" class="muted">Complete your security checkup to receive a score.</p>
+</div>
+<div>
+<h3 style="color:#f1f6ff">Recommended security actions</h3>
+<ol class="action-list" id="dashboardRecommendations">
+<li>Use strong, unique passwords.</li>
+<li>Enable two-factor authentication.</li>
+<li>Back up important business data.</li>
+<li>Keep devices and software updated.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section class="section" id="history">
+<div class="container">
+<div class="eyebrow">Your security journey</div>
+<h2>Assessment history.</h2>
+<p class="muted">Review previous checkups and track your security progress.</p>
+
+<div class="history-stats">
+<div class="stat-card"><span>Total assessments</span><strong id="historyTotal">—</strong></div>
+<div class="stat-card"><span>Latest score</span><strong id="historyLatest">—</strong></div>
+<div class="stat-card"><span>Previous score</span><strong id="historyPrevious">—</strong></div>
+</div>
+
+<div class="panel" style="margin-top:22px">
+<h3 style="color:#f1f6ff">Score trend</h3>
+<div id="historyChart" class="history-chart">
+<p class="muted">Loading assessment history…</p>
+</div>
+</div>
+
+<div class="panel" style="margin-top:22px">
+<h3 style="color:#f1f6ff">Past assessments</h3>
+<div id="historyList"><p class="muted">Loading assessment history…</p></div>
+</div>
+</div>
+</section>
+
+<!-- SCANNER -->
+<section class="section" id="scanner">
+<div class="container">
+<div class="eyebrow">01 / Website protection</div>
+<h2>Is this link safe?</h2>
+<p class="muted">Suspicious links can expose your business to phishing and malware. Check a URL before clicking or sharing it.</p>
+
+<div class="panel form-card">
+<div class="eyebrow">URL security scanner</div>
+<h3 style="color:#f1f6ff">Analyse a website</h3>
+<p class="muted">Enter the complete website address below.</p>
+
+<form id="scanForm">
+<label class="field-label" for="urlInput">Website URL</label>
+<input id="urlInput" name="url" type="url" placeholder="https://example.com" required>
+<button class="primary-btn" type="submit" style="margin-top:16px">Analyse Website →</button>
+</form>
+
+<div id="scanResult" class="result-box" aria-live="polite">Your scan results will appear here.</div>
+<p class="muted" style="font-size:12px">A clean result does not guarantee a website is safe.</p>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works">
+<div class="container">
+<div class="eyebrow">Simple. Quick. Informative.</div>
+<h2>How does CyberShield work?</h2>
+<p class="muted">Three simple steps to check a suspicious website address.</p>
+
+<div class="steps-grid">
+
+<article class="step-card">
+<div class="step-number">01</div>
+<h3>Copy the website link</h3>
+<p>Find the website address you want to check. Avoid clicking suspicious links directly.</p>
+<div class="step-visual">
+<div class="eyebrow">STEP ONE</div>
+<div class="fake-input">https://example.com</div>
+<p style="font-size:12px">Copy the complete website address.</p>
+</div>
+</article>
+
+<article class="step-card">
+<div class="step-number">02</div>
+<h3>Paste and analyse</h3>
+<p>Enter the website address into the CyberShield URL scanner and select Analyse Website.</p>
+<div class="step-visual">
+<div class="eyebrow">STEP TWO</div>
+<div class="fake-input">https://example.com</div>
+<div class="fake-button">Analyse Website →</div>
+</div>
+</article>
+
+<article class="step-card">
+<div class="step-number">03</div>
+<h3>Understand your result</h3>
+<p>Review the result and remember that a clean scan does not guarantee a website is safe.</p>
+<div class="step-visual">
+<div class="eyebrow">STEP THREE</div>
+<div style="color:#54d8b0;font-weight:800;margin-top:12px">✓ No known threat found</div>
+<p style="font-size:12px">No matching threat was detected in the checked sources.</p>
+</div>
+</article>
+
+</div>
+
+<div class="notice">
+<strong>Important:</strong> CyberShield checks selected threat-intelligence databases. It cannot identify every phishing website or guarantee that a website is safe.
+</div>
+</div>
+</section>
+
+<!-- SECURITY CHECKUP -->
+<section class="section" id="checkup">
+<div class="container">
+<div class="eyebrow">02 / Business security</div>
+<h2>How secure is your business?</h2>
+<p class="muted">Small habits can make a big difference. Start with a security checkup.</p>
+
+<div class="tool-grid">
+<article class="tool-card">
+<div class="eyebrow">01 / Password security</div>
+<h3>Protect business accounts.</h3>
+<p>Learn how to create strong passwords and protect business accounts.</p>
+</article>
+<article class="tool-card">
+<div class="eyebrow">02 / Data protection</div>
+<h3>Protect important data.</h3>
+<p>Understand backups, access controls and safe data practices.</p>
+</article>
+<article class="tool-card">
+<div class="eyebrow">03 / Employee awareness</div>
+<h3>Recognise cyber threats.</h3>
+<p>Identify common cyber threats and build safer workplace habits.</p>
+</article>
+</div>
+
+<div class="panel form-card" style="margin-top:28px">
+<h3 style="color:#f1f6ff">Your business security checkup</h3>
+<p class="muted">Select the statements that are currently true for your business.</p>
+
+<button id="startCheckup" class="primary-btn" type="button">Start Security Checkup</button>
+
+<div id="checkupArea" hidden>
+<label class="check-row"><input class="security-answer" type="checkbox" value="1"> We use strong, unique passwords for business accounts.</label>
+<label class="check-row"><input class="security-answer" type="checkbox" value="1"> We enable two-factor authentication where available.</label>
+<label class="check-row"><input class="security-answer" type="checkbox" value="1"> We regularly back up important business data.</label>
+<label class="check-row"><input class="security-answer" type="checkbox" value="1"> Our software and devices are kept up to date.</label>
+<label class="check-row"><input class="security-answer" type="checkbox" value="1"> Employees are trained to identify phishing attempts.</label>
+<label class="check-row"><input class="security-answer" type="checkbox" value="1"> Access to sensitive information is restricted.</label>
+<button id="calculateScore" class="primary-btn" type="button">Calculate My Score</button>
+</div>
+
+<div id="scoreResult" class="result-box" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<!-- LEARNING CENTRE -->
+<section class="section" id="learn">
+<div class="container">
+<div class="eyebrow">03 / Knowledge is protection</div>
+<h2>Learn how to stay safe.</h2>
+<p class="muted">Build good cybersecurity habits with these practical tips.</p>
+
+<div class="safety-grid">
+<article class="safety-card">
+<div class="step-number">01</div>
+<h3>Think before clicking</h3>
+<p>Check the sender and website address carefully. Avoid unexpected links and attachments.</p>
+</article>
+<article class="safety-card">
+<div class="step-number">02</div>
+<h3>Use strong passwords</h3>
+<p>Use unique passwords for different accounts. A password manager can help you manage them.</p>
+</article>
+<article class="safety-card">
+<div class="step-number">03</div>
+<h3>Enable two-factor authentication</h3>
+<p>Add another verification step to important accounts wherever possible.</p>
+</article>
+<article class="safety-card">
+<div class="step-number">04</div>
+<h3>Keep software updated</h3>
+<p>Install security updates for your operating system, browser and applications.</p>
+</article>
+<article class="safety-card">
+<div class="step-number">05</div>
+<h3>Back up your information</h3>
+<p>Maintain secure backups of important business files and test that they can be restored.</p>
+</article>
+<article class="safety-card">
+<div class="step-number">06</div>
+<h3>Be careful with public Wi-Fi</h3>
+<p>Avoid accessing sensitive accounts on untrusted networks. Use secure connections.</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faqs">
+<div class="container">
+<div class="eyebrow">04 / Need help?</div>
+<h2>Frequently asked questions.</h2>
+<p class="muted">Find answers to common questions about links, phishing and CyberShield.</p>
+
+<div class="faq-list">
+
+<details class="faq-item">
+<summary>How can I check if a link is safe before clicking it?</summary>
+<div class="faq-answer">Copy the website address without opening it and submit it to a URL scanner such as CyberShield. Review the result carefully. You should also check the domain name and sender. No scanner can guarantee that every link is safe.</div>
+</details>
+
+<details class="faq-item">
+<summary>What is a phishing link?</summary>
+<div class="faq-answer">A phishing link leads to a website designed to trick people into revealing sensitive information such as passwords, bank details or personal information. It may imitate a legitimate website.</div>
+</details>
+
+<details class="faq-item">
+<summary>Does a clean scan guarantee that a website is safe?</summary>
+<div class="faq-answer">No. A clean result means that no matching threat was found in the databases checked. New or previously unreported malicious websites may not appear in those databases.</div>
+</details>
+
+<details class="faq-item">
+<summary>Why might a phishing link not be detected?</summary>
+<div class="faq-answer">Threat-intelligence databases do not contain every malicious URL. A newly created phishing website or an unreported link may not yet be listed in the sources used by the scanner.</div>
+</details>
+
+<details class="faq-item">
+<summary>What is HTTPS? Does it mean a website is safe?</summary>
+<div class="faq-answer">HTTPS encrypts the connection between your browser and a website. However, it does not prove that the website itself is trustworthy. A malicious website can also use HTTPS.</div>
+</details>
+
+<details class="faq-item">
+<summary>Are shortened links safe?</summary>
+<div class="faq-answer">Not necessarily. Shortened links hide their final destination. Be cautious with unexpected shortened links and verify where they lead before opening them.</div>
+</details>
+
+<details class="faq-item">
+<summary>What should I do if I accidentally click a suspicious link?</summary>
+<div class="faq-answer">Close the page, do not enter personal information, and do not download anything. If you entered a password, change it using the legitimate website and enable two-factor authentication. If you suspect malware, use trusted security software and seek technical help.</div>
+</details>
+
+<details class="faq-item">
+<summary>What is the purpose of the CyberShield Security Checkup?</summary>
+<div class="faq-answer">It is an educational self-assessment that helps small businesses review basic security practices and identify areas for improvement. It is not a professional security audit.</div>
+</details>
+
+<details class="faq-item">
+<summary>Is CyberShield a professional antivirus?</summary>
+<div class="faq-answer">No. CyberShield is an educational cybersecurity prototype that demonstrates URL threat checking, security awareness and a business security self-assessment. It is not a replacement for professional security products or services.</div>
+</details>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT CYBERSHIELD -->
+<section class="section" id="about">
+<div class="container panel">
+<div class="eyebrow">05 / About the project</div>
+<h2>How CyberShield helps small businesses.</h2>
+<div class="tool-grid">
+<article class="tool-card">
+<h3>URL Threat Checking</h3>
+<p>Checks submitted website addresses against selected threat-intelligence sources.</p>
+</article>
+<article class="tool-card">
+<h3>Security Self-Assessment</h3>
+<p>Helps users review essential cybersecurity practices through a simple checklist.</p>
+</article>
+<article class="tool-card">
+<h3>Practical Recommendations</h3>
+<p>Provides useful suggestions to improve password safety, data protection and security awareness.</p>
+</article>
+</div>
+
+<div class="notice">
+CyberShield is an educational prototype. Its scanner checks selected databases and cannot detect every phishing website. A clean result does not guarantee safety.
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<a class="brand" href="#home">✦ Cyber<span>Shield</span></a>
+<p>Making cybersecurity more accessible for small businesses.</p>
+<small>© 2026 CyberShield. Educational project.</small>
+</footer>
+
+<!-- ASSESSMENT HISTORY -->
+<script>
+(function(){
+const byId=id=>document.getElementById(id);
+
+const safeDate=value=>{
+const date=new Date(value);
+return Number.isNaN(date.getTime())?"Date unavailable":date.toLocaleString();
+};
+
+async function loadAssessmentHistory(){
+const list=byId("historyList");
+const chart=byId("historyChart");
+if(!list||!chart)return;
+
+try{
+const response=await fetch("/api/assessment-history",{
+headers:{"Accept":"application/json"}
+});
+if(!response.ok)throw new Error("History request failed");
+
+const data=await response.json();
+if(!data||data.success!==true||!Array.isArray(data.assessments)){
+throw new Error("Unexpected history response");
+}
+
+const items=data.assessments;
+
+byId("historyTotal").textContent=String(data.total??items.length);
+byId("historyLatest").textContent=items.length?String(items[0].score)+"/100":"—";
+byId("historyPrevious").textContent=items.length>1?String(items[1].score)+"/100":"—";
+
+list.replaceChildren();
+chart.replaceChildren();
+
+if(!items.length){
+list.textContent="No assessments yet. Complete a Security Checkup to begin your history.";
+chart.textContent="Score trend is currently unavailable.";
+return;
+}
+
+items.forEach(item=>{
+const row=document.createElement("div");
+row.className="history-entry";
+
+const details=document.createElement("div");
+const heading=document.createElement("strong");
+heading.textContent="Security assessment — "+Number(item.score)+"/100";
+
+const date=document.createElement("small");
+date.textContent=safeDate(item.completedAt);
+details.append(heading,date);
+
+const status=document.createElement("span");
+status.className="status-pill";
+status.textContent=item.status||(
+item.score>=80?"Good":item.score>=50?"Moderate":"At Risk"
+);
+
+row.append(details,status);
+list.append(row);
+});
+
+items.slice(0,10).reverse().forEach(item=>{
+const wrap=document.createElement("div");
+wrap.className="history-bar-wrap";
+
+const bar=document.createElement("div");
+bar.className="history-bar";
+bar.style.height=Math.max(4,Math.min(100,Number(item.score)||0))+"px";
+bar.title="Score: "+item.score;
+
+const label=document.createElement("span");
+label.textContent=String(item.score);
+
+wrap.append(bar,label);
+chart.append(wrap);
+});
+
+}catch(error){
+list.textContent="Unable to load assessment history. Make sure the server is running and refresh the page.";
+chart.textContent="Score trend is currently unavailable.";
+console.error("Assessment history:",error);
+}
+}
+
+window.addEventListener("DOMContentLoaded",loadAssessmentHistory);
+
+document.addEventListener("visibilitychange",()=>{
+if(!document.hidden)loadAssessmentHistory();
+});
+
+})();
+</script>
+
+<!-- EXISTING PROJECT JAVASCRIPT -->
+<script src="script.js"></script>
 
 </body>
 </html>
